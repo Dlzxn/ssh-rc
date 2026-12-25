@@ -1,0 +1,1554 @@
+{
+  "project": "ssh-rc",
+  "version": 1,
+  "guide": "agents/README.md",
+  "rule": "После каждой задачи выполнить полный набор автотестов всех реализованных компонентов, статические проверки, сборку, приёмку и обновление документации. Только затем выставлять done.",
+  "phases": [
+    {
+      "title": "Совместимость с PyCharm Free",
+      "tasks": [
+        {
+          "id": "IDE-01",
+          "title": "Зафиксировать тестовую конфигурацию",
+          "depends_on": [],
+          "acceptance": "Описаны сборка IDE без активного Pro, версии JDK, Python и Jupyter, две ОС и способ запустить контрольный ноутбук.",
+          "test": "На чистом профиле выполнить две связанные ячейки локально и сохранить обезличенный результат. Проверить идентичность исходного кода после открытия.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "IDE-02",
+          "title": "Создать минимальный плагин в песочнице",
+          "depends_on": [
+            "IDE-01"
+          ],
+          "acceptance": "Плагин собирается через Gradle Wrapper, загружается в целевой IDE и добавляет одно действие без побочных эффектов.",
+          "test": "Проверить сборку из чистого клона, наличие действия и отсутствие ошибок после отключения плагина.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "IDE-03",
+          "title": "Проверить выбор пользовательского ядра",
+          "depends_on": [
+            "IDE-02"
+          ],
+          "acceptance": "Определён поддерживаемый способ подключить тестовое ядро к локальному Jupyter или к сессии IDE. Описаны ограничения бесплатной версии.",
+          "test": "На двух тестовых ядрах вывести разные маркеры. Повторить после перезапуска IDE и проверить поведение без второго ядра.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "IDE-04",
+          "title": "Провести одну ячейку через SSH",
+          "depends_on": [
+            "IDE-03"
+          ],
+          "acceptance": "Обычная ячейка по Shift+Enter возвращает маркер тестового удалённого процесса в исходный ноутбук без правки кода.",
+          "test": "Сравнить маркер с контрольным запуском на сервере. Оборвать соединение и убедиться, что код не исполнился локально.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "IDE-05",
+          "title": "Проверить состояние сессии и вывод",
+          "depends_on": [
+            "IDE-04"
+          ],
+          "acceptance": "Две последовательные ячейки разделяют переменную на ПК. Возвращаются текст, исключение и изображение.",
+          "test": "Выполнить серию ячеек в бесплатной IDE. Проверить порядок, отсутствие дублей и восстановление после ошибки Python.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "IDE-06",
+          "title": "Описать решение по интеграции",
+          "depends_on": [
+            "IDE-05"
+          ],
+          "acceptance": "Записаны рабочий путь, версии, риски, результаты замеров и условия повторной проверки. Если прототип не работает, зависимые пункты остаются открыты.",
+          "test": "Повторить прототип по инструкции в новом профиле. Сверить вывод и проверить работу штатного локального режима.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        }
+      ]
+    },
+    {
+      "title": "Компоненты и автоматические проверки",
+      "tasks": [
+        {
+          "id": "DEV-01",
+          "title": "Собрать воспроизводимый набор тестов плагина",
+          "depends_on": [
+            "IDE-02"
+          ],
+          "acceptance": "Одна команда запускает все тесты Kotlin. Версии инструментов и команда проверки стиля описаны в проекте.",
+          "test": "Запустить с пустым кэшем и повторно. Временная заведомо неверная проверка приводит к ненулевому коду возврата.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "DEV-02",
+          "title": "Создать минимальное ядро Rust",
+          "depends_on": [
+            "IDE-06"
+          ],
+          "acceptance": "Бинарный файл выводит версию, корректно завершается и собирается с зафиксированными зависимостями.",
+          "test": "Проверить запуск, неизвестный аргумент, форматирование, Clippy и тесты на целевой платформе.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "DEV-03",
+          "title": "Объединить проверки компонентов",
+          "depends_on": [
+            "DEV-01",
+            "DEV-02"
+          ],
+          "acceptance": "Единая команда запускает тесты, форматирование, анализ, сборку и проверку плана. Документированы обязательные внешние стенды.",
+          "test": "Проверить чистый запуск и обнаружение сбоя в каждом компоненте. Недоступный обязательный стенд виден в отчёте.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "DEV-04",
+          "title": "Подготовить изолированный SSH-стенд",
+          "depends_on": [
+            "DEV-03"
+          ],
+          "acceptance": "Стенд создаёт временного пользователя, каталог и тестовые ключи. Реальные данные не используются.",
+          "test": "Поднять и остановить стенд дважды, проверить очистку после сбоя и отсутствие изменений в домашнем каталоге.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "DEV-05",
+          "title": "Настроить непрерывные проверки",
+          "depends_on": [
+            "DEV-04"
+          ],
+          "acceptance": "Проверки чистого клона запускаются на согласованных платформах. Проверки с реальной GPU выделены отдельно и не получают секретов из внешних изменений.",
+          "test": "Проверить успешный и намеренно неуспешный запуск на тестовом изменении. Убедиться, что пропуск GPU не выдаётся за её проверку.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        }
+      ]
+    },
+    {
+      "title": "Связь Kotlin и Rust",
+      "tasks": [
+        {
+          "id": "RPC-01",
+          "title": "Описать контракт локального процесса",
+          "depends_on": [
+            "DEV-03"
+          ],
+          "acceptance": "Заданы формат сообщений, версия, идентификатор, границы сообщений, ошибки и отмена. Есть одинаковые примеры для двух языков.",
+          "test": "Проверить чтение примеров обоими компонентами, несовместимую версию и повреждённое сообщение.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "RPC-02",
+          "title": "Реализовать обработку запросов в Rust",
+          "depends_on": [
+            "RPC-01"
+          ],
+          "acceptance": "Процесс обрабатывает запрос состояния, разделяет протокол и логи, ограничивает размер входа.",
+          "test": "Передать фрагментированный ввод, два запроса подряд, неверный JSON и превышение лимита. Проверить следующий корректный ответ.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "RPC-03",
+          "title": "Запускать процесс из плагина",
+          "depends_on": [
+            "RPC-02"
+          ],
+          "acceptance": "Процесс стартует по запросу вне UI-потока. Плагин проверяет версию и освобождает ресурсы при закрытии проекта.",
+          "test": "Проверить отсутствие бинарного файла, путь с пробелами, завершение процесса и повторное открытие проекта.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "RPC-04",
+          "title": "Связать ответы с запросами и отменой",
+          "depends_on": [
+            "RPC-03"
+          ],
+          "acceptance": "Параллельные операции получают свои результаты. Тайм-аут освобождает ожидание, поздний ответ игнорируется.",
+          "test": "Поменять порядок ответов, отменить один запрос и завершить процесс в середине другого. Проверить отсутствие зависших задач.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        }
+      ]
+    },
+    {
+      "title": "Профили подключения и SSH",
+      "tasks": [
+        {
+          "id": "SSH-01",
+          "title": "Добавить настройки компьютера",
+          "depends_on": [
+            "RPC-03"
+          ],
+          "acceptance": "Профиль содержит адрес или SSH-алиас, порт, пользователя, способ входа и каталог проекта. Секреты не сериализуются.",
+          "test": "Проверить сохранение, редактирование, некорректный порт и пустые поля. Изучить сериализованный профиль.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "SSH-02",
+          "title": "Проверять подлинность узла",
+          "depends_on": [
+            "SSH-01",
+            "DEV-04"
+          ],
+          "acceptance": "Известный узел распознаётся, новый требует осознанного подтверждения, смена ключа останавливает соединение.",
+          "test": "Проверить три состояния на временном known_hosts. При отказе убедиться, что команды не отправлены.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "SSH-03",
+          "title": "Подключаться по ключу или через SSH-агент",
+          "depends_on": [
+            "SSH-02"
+          ],
+          "acceptance": "Вход работает без хранения закрытого ключа в проекте. Сбой аутентификации сообщает безопасное действие для пользователя.",
+          "test": "Проверить тестовый ключ, агент, отсутствие ключа и отказ. Найти в логах возможные утечки контрольного секрета.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "SSH-04",
+          "title": "Управлять соединением и переподключением",
+          "depends_on": [
+            "SSH-03",
+            "RPC-04"
+          ],
+          "acceptance": "Соединение переиспользуется. Отмена и разрыв переводят профиль в определённое состояние без повтора команд.",
+          "test": "Оборвать сеть при активной операции, восстановить доступ и проверить число выполнений и завершение каналов.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "SSH-05",
+          "title": "Добавить диагностику удалённой системы",
+          "depends_on": [
+            "SSH-04"
+          ],
+          "acceptance": "Видны ОС, доступность рабочего каталога, Python, uv и драйвера NVIDIA. Отсутствие GPU не мешает проверке SSH.",
+          "test": "Сравнить сведения с тестовым ПК. Смоделировать отсутствие каждого инструмента и отказ в записи.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "SSH-06",
+          "title": "Защитить вызов команд на Windows",
+          "depends_on": [
+            "SSH-04"
+          ],
+          "acceptance": "Пути нормализуются для целевой оболочки. Аргументы передаются как данные и ограничены рабочим каталогом.",
+          "test": "Проверить пробелы, кириллицу, кавычки, управляющие символы, другой диск и попытку выхода из корня на тестовом каталоге.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        }
+      ]
+    },
+    {
+      "title": "Синхронизация проекта",
+      "tasks": [
+        {
+          "id": "SYNC-01",
+          "title": "Связать локальную и удалённую папки",
+          "depends_on": [
+            "SSH-05",
+            "SSH-06"
+          ],
+          "acceptance": "Два одноимённых проекта получают разные каталоги. Абсолютный путь вне выбранного корня отклоняется.",
+          "test": "Проверить совпадение имён, ссылки наружу, разные разделители и конфликт регистра имён на Windows.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "SYNC-02",
+          "title": "Определить исключения передачи",
+          "depends_on": [
+            "SYNC-01"
+          ],
+          "acceptance": "По умолчанию исключены секреты, .git, .idea, .venv, кэши, логи, датасеты и веса. Пользователь видит список передаваемых файлов.",
+          "test": "Проверить набор вложенных файлов, скрытые пути и отдельное разрешение на большой набор данных.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "SYNC-03",
+          "title": "Вычислять изменения исходников",
+          "depends_on": [
+            "SYNC-02"
+          ],
+          "acceptance": "Повторная синхронизация неизменённого дерева не передаёт содержимое. Удалённые конфликты выявляются до записи.",
+          "test": "Изменить один файл без изменения размера, переименовать второй и изменить третий с двух сторон. Сверить набор операций.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "SYNC-04",
+          "title": "Передавать изменения безопасно",
+          "depends_on": [
+            "SYNC-03"
+          ],
+          "acceptance": "SFTP записывает временный файл, проверяет целостность и заменяет целевой только при успехе. Чужие файлы сохраняются.",
+          "test": "Оборвать передачу, исчерпать тестовую квоту и повторить запуск. Проверить исходный файл и очистку временных данных.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "SYNC-05",
+          "title": "Согласовать сохранение и запуск",
+          "depends_on": [
+            "SYNC-04"
+          ],
+          "acceptance": "Перед удалённым запуском синхронизируются сохранённые импорты. Ячейка не стартует при конфликте или неполной передаче.",
+          "test": "Изменить импортируемый модуль, запустить сразу после сохранения и отдельно при ошибке SFTP. Проверить предупреждение о кэше импортов.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "SYNC-06",
+          "title": "Добавить явную передачу датасетов",
+          "depends_on": [
+            "SYNC-04"
+          ],
+          "acceptance": "Пользователь выбирает данные и видит размер, свободное место и прогресс. Уже переданные файлы повторно не загружаются.",
+          "test": "Передать тестовый набор дважды, отменить в середине и проверить целостность при повторе.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        }
+      ]
+    },
+    {
+      "title": "Изолированные Python-окружения",
+      "tasks": [
+        {
+          "id": "ENV-01",
+          "title": "Описать первичную настройку ПК",
+          "depends_on": [
+            "SYNC-04"
+          ],
+          "acceptance": "Из интерфейса доступны проверка требований и подтверждаемая подготовка инструментов в пользовательском каталоге. Версии проверяются.",
+          "test": "Проверить чистую учётную запись Windows, готовый компьютер, отсутствие сети и отказ в установке.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "ENV-02",
+          "title": "Создать окружение проекта через uv",
+          "depends_on": [
+            "ENV-01"
+          ],
+          "acceptance": "Для проекта создаётся отдельная .venv с выбранным Python. Повторный запуск переиспользует исправную среду.",
+          "test": "Проверить два проекта с разными Python, отсутствие требуемой версии и повреждённое окружение.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "ENV-03",
+          "title": "Синхронизировать зависимости",
+          "depends_on": [
+            "ENV-02"
+          ],
+          "acceptance": "Учитываются pyproject.toml и uv.lock. Обновление выполняется при изменении зависимостей без перезаписи локального lock-файла.",
+          "test": "Проверить чистую и повторную установку, конфликт версий и несовместимую платформу. Сравнить lock-файл до и после.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "ENV-04",
+          "title": "Добавить управление пакетами в панели",
+          "depends_on": [
+            "ENV-03"
+          ],
+          "acceptance": "Панель показывает выбранное окружение, версии и изменения зависимостей. Можно установить пакет с Mac и узнать о необходимости перезапуска.",
+          "test": "Установить и удалить тестовый пакет, проверить импорт на ПК, повторную синхронизацию и неизменность окружения Mac.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "ENV-05",
+          "title": "Подготовить ipykernel для проекта",
+          "depends_on": [
+            "ENV-03"
+          ],
+          "acceptance": "Ядро запускается интерпретатором удалённого проекта без глобальной установки пакетов. Повторная подготовка безопасна.",
+          "test": "Сопоставить sys.executable и путь к .venv. Проверить две версии ipykernel и ошибку отсутствующего модуля.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "ENV-06",
+          "title": "Проверить сборку PyTorch и CUDA",
+          "depends_on": [
+            "ENV-03",
+            "SSH-05"
+          ],
+          "acceptance": "На тестовом ПК подтверждены доступность GPU, имя устройства и успешная операция на CUDA. Ошибка сборки объяснена в интерфейсе.",
+          "test": "Выполнить небольшое умножение матриц на GPU и сравнить с CPU. Проверить CPU-сборку без скрытой подмены устройства.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        }
+      ]
+    },
+    {
+      "title": "Ядра и исполнение ячеек",
+      "tasks": [
+        {
+          "id": "NB-01",
+          "title": "Открыть защищённый канал к ядру",
+          "depends_on": [
+            "ENV-05",
+            "RPC-04"
+          ],
+          "acceptance": "Соединение с ядром идёт через SSH. Порты доступны только локально, параметры подключения не попадают в репозиторий.",
+          "test": "Проверить адреса прослушивания, конфликт портов, отказ SSH и очистку туннеля.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "NB-02",
+          "title": "Изолировать сессии ноутбуков",
+          "depends_on": [
+            "NB-01"
+          ],
+          "acceptance": "Сессия связана с проектом, ноутбуком и назначением. Последующие ячейки используют ту же удалённую память.",
+          "test": "Открыть два ноутбука с одноимённой переменной, закрыть один и проверить состояние другого.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "NB-03",
+          "title": "Подключить штатный запуск ячейки",
+          "depends_on": [
+            "NB-02",
+            "SYNC-05"
+          ],
+          "acceptance": "Shift+Enter и кнопка запуска направляют ровно одно выполнение в выбранную сессию. Исходный текст остаётся прежним.",
+          "test": "Сравнить счётчик запусков и исходный текст для обоих способов запуска. При сбое синхронизации счётчик не меняется.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "NB-04",
+          "title": "Отобразить текст и ошибки",
+          "depends_on": [
+            "NB-03"
+          ],
+          "acceptance": "stdout, stderr, результат выражения и traceback отображаются под правильной ячейкой в ожидаемом порядке.",
+          "test": "Проверить многострочный вывод, Unicode, исключение, повторный запуск и очистку старого результата.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "NB-05",
+          "title": "Показать графики и прогресс",
+          "depends_on": [
+            "NB-04"
+          ],
+          "acceptance": "Изображения, таблицы и обновления прогресса корректно отображаются. Объём буферов ограничен.",
+          "test": "Вывести график, таблицу и серию обновлений одной строки. Проверить большой вывод, очистку и безопасный режим для активного содержимого.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "NB-06",
+          "title": "Управлять очередью Run All",
+          "depends_on": [
+            "NB-04"
+          ],
+          "acceptance": "Ячейки запускаются в порядке документа. Политика остановки при ошибке видна и соответствует выбранному режиму.",
+          "test": "Запустить три зависимые ячейки с ошибкой в середине, отменить очередь и убедиться в отсутствии повторов.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "NB-07",
+          "title": "Подключить остановку и перезапуск",
+          "depends_on": [
+            "NB-06"
+          ],
+          "acceptance": "Interrupt останавливает текущую операцию. Restart очищает состояние выбранного ядра. Завершение освобождает ресурсы.",
+          "test": "Прервать цикл, выполнить следующую ячейку, перезапустить ядро и проверить потерю переменной только в нём.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "NB-08",
+          "title": "Восстанавливать подключение к сессии",
+          "depends_on": [
+            "NB-07"
+          ],
+          "acceptance": "При потере сети код не повторяется. Плагин определяет, жива ли сессия, и сообщает о потере состояния.",
+          "test": "Разорвать соединение во время записи уникального маркера. Проверить единственность записи и сценарий завершённого ядра.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        }
+      ]
+    },
+    {
+      "title": "Интерфейс PyCharm",
+      "tasks": [
+        {
+          "id": "UI-01",
+          "title": "Сделать выбор места исполнения",
+          "depends_on": [
+            "IDE-06",
+            "SSH-01"
+          ],
+          "acceptance": "Переключатель показывает локальную машину и доступные профили. Выбор сохраняется отдельно для каждого ноутбука.",
+          "test": "Проверить выбор клавиатурой, два открытых документа, перезапуск IDE и удалённый профиль, которого больше нет.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "UI-02",
+          "title": "Связать переключатель с реальным ядром",
+          "depends_on": [
+            "UI-01",
+            "NB-03"
+          ],
+          "acceptance": "Перед запуском показана фактическая машина. При смене режима видны границы памяти и судьба текущей операции.",
+          "test": "Сменить режим с активной ячейкой, проверить отмену, отсутствие молчаливого запуска на другом компьютере и сохранность исходников.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "UI-03",
+          "title": "Собрать боковую панель проекта",
+          "depends_on": [
+            "UI-02",
+            "ENV-04"
+          ],
+          "acceptance": "Видны соединение, окружение, статус файлов и активная сессия. Доступны синхронизация, пакеты и отключение.",
+          "test": "Проверить состояния ожидания, успеха и ошибки, узкое окно, светлую и тёмную темы, навигацию с клавиатуры.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "UI-04",
+          "title": "Вывести использование GPU и видеопамяти",
+          "depends_on": [
+            "UI-03",
+            "SSH-05"
+          ],
+          "acceptance": "Показаны имя устройства, загрузка, память и время актуальности. При отсутствии данных это явно видно.",
+          "test": "Сравнить показания при простое и нагрузке с источником на ПК. Проверить остановку опроса при отключении.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "UI-05",
+          "title": "Открывать терминал проекта",
+          "depends_on": [
+            "UI-03",
+            "SSH-06"
+          ],
+          "acceptance": "Явное действие открывает удалённый терминал в каталоге проекта. Видно имя компьютера и активную среду.",
+          "test": "Проверить рабочую папку, путь Python, закрытие терминала, разрыв связи и отсутствие побочных запусков.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "UI-06",
+          "title": "Обработать ошибки без зависаний интерфейса",
+          "depends_on": [
+            "UI-03",
+            "NB-08"
+          ],
+          "acceptance": "Сообщения предлагают конкретное безопасное действие. Длительные операции можно отменять, ввод текста остаётся доступен.",
+          "test": "Замедлить сеть, прервать установку пакета, отключить сервер и закрыть проект. Проверить отсутствие зависших процессов и дубликатов уведомлений.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        }
+      ]
+    },
+    {
+      "title": "Обучение на ПК и инференс на Mac",
+      "tasks": [
+        {
+          "id": "ML-01",
+          "title": "Запустить короткое обучение в ноутбуке",
+          "depends_on": [
+            "ENV-06",
+            "NB-05",
+            "UI-02",
+            "SYNC-06"
+          ],
+          "acceptance": "Обычные ячейки выполняют тренировочный шаг на GPU, показывают метрику и записывают контрольную точку на ПК.",
+          "test": "Запустить небольшой воспроизводимый пример на реальной GPU. Проверить устройство тензоров, конечность метрики и сохранение весов.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "ML-02",
+          "title": "Добавить независимый фоновый запуск",
+          "depends_on": [
+            "ML-01",
+            "NB-08"
+          ],
+          "acceptance": "Явно выбранная фоновая задача переживает закрытие IDE и отключение Mac. Зафиксированы входные данные и ID запуска.",
+          "test": "Запустить тестовую задачу, закрыть клиент и убедиться на ПК, что счётчик шагов продолжает расти.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "ML-03",
+          "title": "Возвращаться к запущенному обучению",
+          "depends_on": [
+            "ML-02",
+            "UI-03"
+          ],
+          "acceptance": "После переподключения видны статус, история, код завершения и возможность остановить свою задачу.",
+          "test": "Проверить живую, завершённую, упавшую и отменённую задачи. Повторное подключение не создаёт вторую тренировку.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "ML-04",
+          "title": "Скачать выбранные веса",
+          "depends_on": [
+            "ML-01",
+            "SYNC-04"
+          ],
+          "acceptance": "Веса передаются по запросу с проверкой размера и контрольной суммы. Существующий локальный файл защищён от случайной замены.",
+          "test": "Оборвать скачивание, передать повреждённую копию и повторить с корректным файлом. Проверить целостность предыдущей версии.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "ML-05",
+          "title": "Проверить локальный инференс",
+          "depends_on": [
+            "ML-04",
+            "UI-02"
+          ],
+          "acceptance": "Доверенный тестовый артефакт загружается на Mac без CUDA и доступа к ПК. Процесс подготовки описан.",
+          "test": "Сравнить предсказания на фиксированном примере с оговорённым допуском на CPU и доступном MPS. Проверить несовместимый формат.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        }
+      ]
+    },
+    {
+      "title": "Надёжность и производительность",
+      "tasks": [
+        {
+          "id": "QA-01",
+          "title": "Измерить задержки",
+          "depends_on": [
+            "UI-06",
+            "NB-05"
+          ],
+          "acceptance": "Записаны отдельные замеры старта ядра, повторной ячейки, передачи файлов и нагрузки интерфейса. Заданы воспроизводимые условия.",
+          "test": "Сравнить локальный и удалённый запуск на одинаковом коде. Разделить холодные и повторные измерения, привести медиану и p95.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "QA-02",
+          "title": "Проверить длительные сессии",
+          "depends_on": [
+            "QA-01"
+          ],
+          "acceptance": "После серии запусков, отмен и перезапусков не накапливаются процессы, соединения и буферы.",
+          "test": "Сопоставить число процессов, файловых дескрипторов и использование памяти до и после повторов с фиксированной нагрузкой.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "QA-03",
+          "title": "Проверить восстановление после сбоев",
+          "depends_on": [
+            "UI-05",
+            "ML-03"
+          ],
+          "acceptance": "Описано поведение при сне Mac, перезапуске ПК, сбое процесса Rust, нехватке места и потере сети.",
+          "test": "Воспроизвести каждый отказ на изолированном стенде. Проверить сохранность файлов, состояние панели и отсутствие повторного исполнения.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "QA-04",
+          "title": "Проверить защиту данных",
+          "depends_on": [
+            "ML-04",
+            "UI-06"
+          ],
+          "acceptance": "Тестовые секреты отсутствуют в логах, архиве, плане и синхронизируемых файлах. Ошибки доверия к узлу блокируют запуск.",
+          "test": "Использовать синтетические маркеры и временные ключи. Проверить отказ при смене ключа, недопустимых путях и недоверенном проекте.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "QA-05",
+          "title": "Пройти полный пользовательский сценарий",
+          "depends_on": [
+            "QA-02",
+            "QA-03",
+            "QA-04",
+            "ML-05",
+            "NB-07"
+          ],
+          "acceptance": "В чистом PyCharm Free работает цепочка от нового профиля до инференса на Mac без правок ячеек и ручной настройки окружения на ПК после первичной подготовки.",
+          "test": "На паре macOS и Windows пройти настройку, установку пакета, обучение, отключение, скачивание весов и локальный инференс. Сохранить версии и результаты.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        }
+      ]
+    },
+    {
+      "title": "Установка и сопровождение",
+      "tasks": [
+        {
+          "id": "REL-01",
+          "title": "Подготовить установочный архив",
+          "depends_on": [
+            "DEV-05",
+            "UI-06"
+          ],
+          "acceptance": "Сборка содержит совместимый бинарный файл для целевой архитектуры Mac и лицензионные сведения. В архиве отсутствуют локальные настройки.",
+          "test": "Проверить состав архива, права запуска и установку на чистой машине без инструментов разработки.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "REL-02",
+          "title": "Проверить обновление и удаление",
+          "depends_on": [
+            "REL-01"
+          ],
+          "acceptance": "Профили мигрируют предсказуемо. Отключение плагина возвращает штатный режим IDE без удаления пользовательских данных.",
+          "test": "Проверить обновление тестовой версии, откат, удаление и повторное открытие существующего ноутбука.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "REL-03",
+          "title": "Оформить пользовательскую документацию",
+          "depends_on": [
+            "REL-02",
+            "QA-05"
+          ],
+          "acceptance": "README и руководства описывают требования, установку, SSH, окружения, смену ядра, восстановление, работу с весами и известные ограничения.",
+          "test": "На чистом профиле повторить инструкцию с нуля, проверить команды, ссылки и советы по устранению типовых ошибок.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        },
+        {
+          "id": "REL-04",
+          "title": "Подготовить кандидат на выпуск",
+          "depends_on": [
+            "REL-03"
+          ],
+          "acceptance": "Зафиксированы поддерживаемые версии, изменения, контрольная сумма архива, ограничения и способ отката. Публикация остаётся отдельным решением.",
+          "test": "Собрать из чистого клона, запустить полный набор проверок, проверить совместимость плагина и повторить сквозной сценарий с готовым архивом.",
+          "status": "todo",
+          "done": false,
+          "owner": null,
+          "updated_at": null,
+          "checks": {
+            "automated": null,
+            "static": null,
+            "build": null,
+            "acceptance": null,
+            "docs": null
+          },
+          "summary": null,
+          "docs": [],
+          "blocker": null,
+          "next_step": null
+        }
+      ]
+    }
+  ]
+}

@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SSH-RC: local agent logs and drafts. Keep the plan and instructions tracked.
+/agents/logs/
+/agents/drafts/
+/agents/**/*.log.*
+/agents/**/*.draft.*
+/AGENT.draft.*
+/AGENTS.draft.*
